@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتي للحلول الإلكترونية | Khadamati</title>
+    
+    <!-- خطوط جوجل (Cairo) للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A3366',   // الأزرق الداكن من الشعار
+                        secondary: '#00A9DA', // الأزرق الفاتح/السماوي من الشعار
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS مخصص للتأثيرات والحركات -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* تأثير التدرج اللوني للنصوص */
+        .text-gradient {
+            background: linear-gradient(90deg, #0A3366, #00A9DA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* خلفية البطل (Hero) مع تأثير الدوائر التقنية */
+        .hero-bg {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#00A9DA 1px, transparent 1px), radial-gradient(#00A9DA 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            opacity: 0.9;
+        }
+
+        /* تأثير الظهور عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تأثيرات البطاقات */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 169, 218, 0.2), 0 10px 10px -5px rgba(0, 169, 218, 0.1);
+            border-color: #00A9DA;
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00A9DA; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0A3366; 
+        }
+
+        /* تأثير الصورة في المشاريع */
+        .project-overlay {
+            background: linear-gradient(to top, rgba(10, 51, 102, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .group:hover .project-overlay {
+            opacity: 1;
+        }
+
+        /* أنيميشن العناصر الطافية */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-light text-gray-800 antialiased selection:bg-secondary selection:text-white">
+
+    <!-- شريط التنقل (Navbar) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img src="1000443927.png" alt="شعار خدماتي" class="h-14 w-auto object-contain drop-shadow-md" onerror="this.src='https://placehold.co/150x60/0A3366/FFF?text=Khadamati'">
+                    <div class="hidden sm:block">
+                        <h1 class="text-xl font-bold text-primary leading-tight">خدماتي</h1>
+                        <p class="text-xs text-secondary font-semibold">للحـلـول الإلكتـرونـيـة</p>
+                    </div>
+                </div>
+
+                <!-- روابط سطح المكتب -->
+                <div class="hidden md:flex space-x-8 space-x-reverse items-center">
+                    <a href="#home" class="text-gray-700 hover:text-secondary font-semibold transition">الرئيسية</a>
+                    <a href="#about" class="text-gray-700 hover:text-secondary font-semibold transition">من نحن</a>
+                    <a href="#services" class="text-gray-700 hover:text-secondary font-semibold transition">خدماتنا</a>
+                    <a href="#projects" class="text-gray-700 hover:text-secondary font-semibold transition">مشاريعنا</a>
+                    <a href="#contact" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-bold hover:shadow-lg hover:scale-105 transition-all">ابدأ مشروعك</a>
+                </div>
+
+                <!-- زر قائمة الجوال -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-primary hover:text-secondary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-secondary rounded-md font-medium">الرئيسية</a>
+                <a href="#about" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-secondary rounded-md font-medium">من نحن</a>
+                <a href="#services" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-secondary rounded-md font-medium">خدماتنا</a>
+                <a href="#projects" class="block px-3 py-2 text-gray-800 hover:bg-gray-50 hover:text-secondary rounded-md font-medium">مشاريعنا</a>
+                <a href="#contact" class="block px-3 py-2 text-center text-white bg-primary rounded-md font-bold mt-4">اتصل بنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل (Hero Section) -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden hero-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- النصوص -->
+                <div class="text-center lg:text-right reveal active">
+                    <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-primary font-bold text-sm mb-4 border border-blue-200">
+                        <i class="fas fa-rocket ml-2 text-secondary"></i> الابتكار يقود المستقبل
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                        نبتكر <span class="text-gradient">حلولاً إلكترونية</span> لنجاح وتطور أعمالك
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        في "خدماتي للحلول الإلكترونية"، نحول أفكارك إلى واقع رقمي من خلال تطوير تطبيقات الويب والجوال بأحدث التقنيات وبأعلى معايير الجودة وتجربة المستخدم.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#projects" class="bg-primary hover:bg-secondary text-white px-8 py-3 rounded-full font-bold shadow-lg transition-all transform hover:-translate-y-1 text-center">
+                            تصفح أعمالنا
+                        </a>
+                        <a href="#contact" class="bg-white text-primary border-2 border-primary hover:bg-blue-50 px-8 py-3 rounded-full font-bold transition-all text-center">
+                            استشارة مجانية
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- الصورة/الرسم التوضيحي -->
+                <div class="relative hidden lg:block floating reveal active">
+                    <!-- استخدام حاوية دائرية تحاكي تصميم الشعار -->
+                    <div class="relative w-full aspect-square max-w-md mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-full opacity-20 blur-3xl"></div>
+                        <img src="1000443927.png" alt="Khadamati Tech" class="relative z-10 w-full h-full object-contain p-8 drop-shadow-2xl" onerror="this.src='https://placehold.co/500x500/transparent/0A3366?text=Technology+Graphic'">
+                        
+                        <!-- عناصر زينة متحركة -->
+                        <div class="absolute top-10 right-10 bg-white p-3 rounded-xl shadow-lg flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                            <div class="bg-green-100 p-2 rounded-full text-green-600"><i class="fas fa-check"></i></div>
+                            <span class="font-bold text-sm text-gray-700">جودة عالية</span>
+                        </div>
+                        <div class="absolute bottom-20 left-0 bg-white p-3 rounded-xl shadow-lg flex items-center gap-3 animate-bounce" style="animation-duration: 4s;">
+                            <div class="bg-blue-100 p-2 rounded-full text-secondary"><i class="fas fa-code"></i></div>
+                            <span class="font-bold text-sm text-gray-700">أحدث التقنيات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم من نحن (About Us) -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-blue-50 rounded-2xl p-6 text-center transform translate-y-8">
+                            <i class="fas fa-laptop-code text-4xl text-secondary mb-4"></i>
+                            <h3 class="font-bold text-xl text-primary mb-2">+50</h3>
+                            <p class="text-gray-600 text-sm">مشروع مكتمل</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-6 text-center shadow-sm">
+                            <i class="fas fa-users text-4xl text-primary mb-4"></i>
+                            <h3 class="font-bold text-xl text-primary mb-2">+40</h3>
+                            <p class="text-gray-600 text-sm">عميل سعيد</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-6 text-center shadow-sm translate-y-8">
+                            <i class="fas fa-clock text-4xl text-primary mb-4"></i>
+                            <h3 class="font-bold text-xl text-primary mb-2">+5</h3>
+                            <p class="text-gray-600 text-sm">سنوات خبرة</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-2xl p-6 text-center">
+                            <i class="fas fa-award text-4xl text-secondary mb-4"></i>
+                            <h3 class="font-bold text-xl text-primary mb-2">100%</h3>
+                            <p class="text-gray-600 text-sm">ضمان الجودة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 reveal">
+                    <h4 class="text-secondary font-bold mb-2 tracking-wide text-sm uppercase">تعرف علينا</h4>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-primary mb-6">من هي <span class="text-gradient">خدماتي</span> للحلول الإلكترونية؟</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        نحن مؤسسة رائدة متخصصة في تقديم الحلول البرمجية المتكاملة. نهدف إلى تمكين الشركات والمؤسسات من تحقيق التحول الرقمي من خلال بناء أنظمة، تطبيقات، ومواقع إلكترونية مخصصة تلبي احتياجاتهم بدقة عالية.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 text-secondary flex items-center justify-center mt-1">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <p class="text-gray-700 font-medium">فريق عمل احترافي وشغوف بالتكنولوجيا.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 text-secondary flex items-center justify-center mt-1">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <p class="text-gray-700 font-medium">تصاميم عصرية تركز على تجربة مستخدم (UX) استثنائية.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 text-secondary flex items-center justify-center mt-1">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <p class="text-gray-700 font-medium">دعم فني مستمر لضمان استقرار المشاريع وتطورها.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات (Services) -->
+    <section id="services" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h4 class="text-secondary font-bold mb-2 tracking-wide">بماذا نتميز</h4>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-primary mb-4">خدماتنا الاحترافية</h2>
+                <p class="text-gray-600 text-lg">نقدم باقة متكاملة من الخدمات التقنية المصممة خصيصاً لدفع عجلة نمو أعمالك في العصر الرقمي.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- خدمة 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover reveal">
+                    <div class="w-14 h-14 rounded-xl bg-blue-50 text-secondary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">تطوير الويب</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">برمجة وتصميم مواقع تعريفية، منصات تفاعلية، وأنظمة إدارة محتوى (CMS) قوية وسريعة تلائم محركات البحث.</p>
+                </div>
+                
+                <!-- خدمة 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-xl bg-blue-50 text-secondary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">تطبيقات الجوال</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">تطوير تطبيقات ذكية لأنظمة iOS و Android باستخدام أحدث بيئات العمل (مثل Flutter و React Native).</p>
+                </div>
+
+                <!-- خدمة 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-xl bg-blue-50 text-secondary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">المتاجر الإلكترونية</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">بناء متاجر إلكترونية متكاملة مع بوابات الدفع، إدارة المخزون، ولوحات تحكم شاملة لزيادة مبيعاتك.</p>
+                </div>
+
+                <!-- خدمة 4 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 rounded-xl bg-blue-50 text-secondary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">تصميم واجهات UX/UI</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">تصميم واجهات جذابة وعملية تضمن تجربة مستخدم سلسة ومريحة لزوار موقعك أو تطبيقك.</p>
+                </div>
+
+                <!-- خدمة 5 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover reveal" style="transition-delay: 400ms;">
+                    <div class="w-14 h-14 rounded-xl bg-blue-50 text-secondary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">الأنظمة الإدارية (ERP)</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">برمجة أنظمة إدارة الشركات وأتمتة العمليات (الموارد البشرية، المحاسبة، إدارة العملاء CRM).</p>
+                </div>
+
+                <!-- خدمة 6 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover reveal" style="transition-delay: 500ms;">
+                    <div class="w-14 h-14 rounded-xl bg-blue-50 text-secondary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">الاستشارات والدعم</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">تقديم استشارات تقنية لاختيار الحل الأمثل لعملك، مع توفير دعم فني متواصل وصيانة دورية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المشاريع (Portfolio) -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div class="max-w-2xl">
+                    <h4 class="text-secondary font-bold mb-2 tracking-wide">أعمالنا السابقة</h4>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-primary mb-4">نماذج من إبداعاتنا</h2>
+                    <p class="text-gray-600 text-lg">ألقِ نظرة على بعض المشاريع التي قمنا بإنجازها بنجاح لعملائنا في مختلف القطاعات.</p>
+                </div>
+                <div class="mt-6 md:mt-0">
+                    <button class="bg-blue-50 text-primary hover:bg-primary hover:text-white px-6 py-2 rounded-full font-bold transition-colors">
+                        عرض الكل
+                    </button>
+                </div>
+            </div>
+
+            <!-- شبكة المشاريع -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- مشروع 1 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 reveal">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="تطبيق متجر إلكتروني" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                        <span class="text-secondary font-bold text-sm mb-1 bg-white/20 w-max px-2 py-1 rounded backdrop-blur-sm">تطبيق جوال</span>
+                        <h3 class="text-white text-xl font-bold mb-2">تطبيق "سوق كوم"</h3>
+                        <p class="text-gray-200 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">متجر إلكتروني متكامل يدعم طرق دفع متعددة وتتبع الشحنات.</p>
+                        <a href="#" class="inline-block mt-4 text-secondary hover:text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-200">
+                            عرض التفاصيل <i class="fas fa-arrow-left mr-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مشروع 2 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="نظام إدارة شركات" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                        <span class="text-secondary font-bold text-sm mb-1 bg-white/20 w-max px-2 py-1 rounded backdrop-blur-sm">نظام ويب ERP</span>
+                        <h3 class="text-white text-xl font-bold mb-2">نظام إدارة الموارد</h3>
+                        <p class="text-gray-200 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">لوحة تحكم شاملة لإدارة شؤون الموظفين، المحاسبة والمخازن.</p>
+                        <a href="#" class="inline-block mt-4 text-secondary hover:text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-200">
+                            عرض التفاصيل <i class="fas fa-arrow-left mr-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مشروع 3 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" alt="منصة تعليمية" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                        <span class="text-secondary font-bold text-sm mb-1 bg-white/20 w-max px-2 py-1 rounded backdrop-blur-sm">موقع ويب</span>
+                        <h3 class="text-white text-xl font-bold mb-2">منصة "أكاديميتي"</h3>
+                        <p class="text-gray-200 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">منصة تعليمية للتعليم عن بعد تحتوي على كورسات، اختبارات وشهادات.</p>
+                        <a href="#" class="inline-block mt-4 text-secondary hover:text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-200">
+                            عرض التفاصيل <i class="fas fa-arrow-left mr-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الدعوة للعمل (CTA) -->
+    <section class="py-16 bg-gradient-to-r from-primary to-blue-900 relative overflow-hidden">
+        <!-- أشكال هندسية للخلفية -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary opacity-20 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">هل لديك فكرة مشروع تقني تود تنفيذها؟</h2>
+            <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">نحن هنا لتحويل أفكارك إلى حلول رقمية فعالة. تواصل معنا اليوم واحصل على استشارة مجانية وعرض سعر مخصص لمشروعك.</p>
+            <a href="#contact" class="inline-block bg-secondary hover:bg-white hover:text-primary text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl transition-all transform hover:-translate-y-1">
+                تواصل معنا الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- قسم اتصل بنا (Contact) -->
+    <section id="contact" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- معلومات التواصل -->
+                <div class="reveal">
+                    <h4 class="text-secondary font-bold mb-2 tracking-wide">تواصل معنا</h4>
+                    <h2 class="text-3xl font-extrabold text-primary mb-6">نحن دائماً في خدمتك</h2>
+                    <p class="text-gray-600 mb-8">سواء كان لديك استفسار، طلب تسعير، أو ترغب في مناقشة مشروعك الجديد، لا تتردد في مراسلتنا. سيرد عليك فريقنا في أقرب وقت ممكن.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="w-12 h-12 bg-blue-50 text-secondary rounded-full flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">مقرنا</h4>
+                                <p class="text-gray-600 text-sm">السودان، الخرطوم، أمبدة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="w-12 h-12 bg-blue-50 text-secondary rounded-full flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">البريد الإلكتروني</h4>
+                                <p class="text-gray-600 text-sm" dir="ltr">info@khadamati-solutions.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="w-12 h-12 bg-blue-50 text-secondary rounded-full flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">رقم الهاتف</h4>
+                                <p class="text-gray-600 text-sm" dir="ltr">+249 XX XXX XXXX</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نموذج الاتصال -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 reveal">
+                    <form onsubmit="event.preventDefault(); alert('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.');" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">الاسم الكامل</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors outline-none bg-gray-50" placeholder="أدخل اسمك هنا">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">رقم الهاتف</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors outline-none bg-gray-50" placeholder="رقم الجوال">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">البريد الإلكتروني</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors outline-none bg-gray-50" placeholder="example@domain.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">نوع الخدمة</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors outline-none bg-gray-50">
+                                <option>تطوير موقع إلكتروني</option>
+                                <option>تطوير تطبيق جوال</option>
+                                <option>متجر إلكتروني</option>
+                                <option>نظام إداري مخصص</option>
+                                <option>أخرى</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">تفاصيل المشروع</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors outline-none bg-gray-50 resize-none" placeholder="اكتب تفاصيل مشروعك أو رسالتك هنا..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-secondary text-white font-bold py-4 rounded-lg transition-colors flex justify-center items-center gap-2">
+                            <span>إرسال الرسالة</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="bg-dark pt-16 pb-8 border-t-4 border-secondary text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <!-- عمود 1: الشعار والنبذة -->
+                <div class="col-span-1 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6 bg-white/5 p-2 rounded-lg w-max">
+                        <img src="1000443927.png" alt="شعار خدماتي" class="h-10 w-auto brightness-0 invert" onerror="this.src='https://placehold.co/100x40/00A9DA/FFF?text=Logo'">
+                        <div>
+                            <h2 class="text-white font-bold text-lg leading-none">خدماتي</h2>
+                            <p class="text-secondary text-[10px] font-semibold">للحـلـول الإلكتـرونـيـة</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        شريكك التقني الموثوق لبناء مستقبل رقمي مشرق. نقدم حلولاً برمجية مبتكرة تلبي طموحاتك وترتقي بأعمالك.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- عمود 2: روابط سريعة -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6 relative inline-block">
+                        روابط سريعة
+                        <span class="absolute -bottom-2 right-0 w-1/2 h-1 bg-secondary rounded-full"></span>
+                    </h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="hover:text-secondary transition-colors flex items-center gap-2"><i class="fas fa-chevron-left text-xs text-gray-500"></i> الرئيسية</a></li>
+                        <li><a href="#about" class="hover:text-secondary transition-colors flex items-center gap-2"><i class="fas fa-chevron-left text-xs text-gray-500"></i> من نحن</a></li>
+                        <li><a href="#services" class="hover:text-secondary transition-colors flex items-center gap-2"><i class="fas fa-chevron-left text-xs text-gray-500"></i> خدماتنا</a></li>
+                        <li><a href="#projects" class="hover:text-secondary transition-colors flex items-center gap-2"><i class="fas fa-chevron-left text-xs text-gray-500"></i> مشاريعنا</a></li>
+                    </ul>
+                </div>
+
+                <!-- عمود 3: خدماتنا -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6 relative inline-block">
+                        الخدمات
+                        <span class="absolute -bottom-2 right-0 w-1/2 h-1 bg-secondary rounded-full"></span>
+                    </h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-secondary transition-colors flex items-center gap-2"><i class="fas fa-chevron-left text-xs text-gray-500"></i> تصميم تطبيقات الجوال</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors flex items-center gap-2"><i class="fas fa-chevron-left text-xs text-gray-500"></i> تطوير مواقع الويب</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors flex items-center gap-2"><i class="fas fa-chevron-left text-xs text-gray-500"></i> برمجة المتاجر الإلكترونية</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors flex items-center gap-2"><i class="fas fa-chevron-left text-xs text-gray-500"></i> أنظمة إدارة الشركات (ERP)</a></li>
+                    </ul>
+                </div>
+
+                <!-- عمود 4: النشرة البريدية -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6 relative inline-block">
+                        النشرة البريدية
+                        <span class="absolute -bottom-2 right-0 w-1/2 h-1 bg-secondary rounded-full"></span>
+                    </h3>
+                    <p class="text-gray-400 text-sm mb-4">اشترك ليصلك جديد تقنياتنا وعروضنا الحصرية.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); alert('تم الاشتراك بنجاح!');">
+                        <input type="email" placeholder="بريدك الإلكتروني" required class="bg-gray-800 text-white px-4 py-2 rounded-r-lg outline-none w-full border border-gray-700 focus:border-secondary">
+                        <button type="submit" class="bg-secondary hover:bg-primary px-4 py-2 rounded-l-lg text-white font-bold transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- حقوق النشر -->
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-400">
+                    &copy; <span id="year"></span> خدماتي للحلول الإلكترونية. جميع الحقوق محفوظة.
+                </p>
+                <div class="flex gap-4 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition-colors">سياسة الخصوصية</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-white transition-colors">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- سكربتات التفاعل (JavaScript) -->
+    <script>
+        // تحديث السنة في الفوتر تلقائياً
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // قائمة الجوال (Mobile Menu Toggle)
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            const icon = btn.querySelector('i');
+            if(menu.classList.contains('hidden')){
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // إغلاق القائمة عند النقر على أي رابط فيها
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                btn.querySelector('i').classList.remove('fa-times');
+                btn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // تأثير تظليل وتصغير شريط التنقل عند التمرير (Sticky Navbar)
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md', 'py-0');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.remove('shadow-md', 'py-0');
+                navbar.classList.add('py-2');
+            }
+        });
+
+        // تأثير الظهور عند التمرير (Scroll Reveal Animation)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // مسافة التمرير المطلوبة للظهور
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // استدعاء المرة الأولى عند تحميل الصفحة
+    </script>
+</body>
+</html>
